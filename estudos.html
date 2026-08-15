@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guia de Estudos - 8º Período Enfermagem</title>
+<style>
+  :root{
+    --butter: #FFE8A3;
+    --butter-deep: #FFD35C;
+    --butter-soft: #FFF6E0;
+    --blue: #1D5D9B;
+    --blue-deep: #133D66;
+    --blue-soft: #E8F1FA;
+    --ink: #2A2A2A;
+    --card: #FFFFFF;
+    --green: #2E9E5B;
+    --red: #D64545;
+    --radius: 14px;
+    --shadow: 0 4px 14px rgba(29,93,155,0.12);
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    font-family: 'Segoe UI', Verdana, Arial, sans-serif;
+    background: linear-gradient(180deg, var(--butter-soft) 0%, #FFFDF7 40%, var(--blue-soft) 100%);
+    color: var(--ink);
+    min-height:100vh;
+  }
+  header{
+    background: linear-gradient(135deg, var(--blue) 0%, var(--blue-deep) 100%);
+    color:#fff;
+    padding: 22px 16px 60px;
+    text-align:center;
+    position:relative;
+    overflow:hidden;
+  }
+  header::before{
+    content:"";
+    position:absolute;
+    top:-40px; right:-40px;
+    width:160px;height:160px;
+    background: var(--butter);
+    border-radius:50%;
+    opacity:0.25;
+  }
+  header::after{
+    content:"";
+    position:absolute;
+    bottom:-60px; left:-30px;
+    width:200px;height:200px;
+    background: var(--butter-deep);
+    border-radius:50%;
+    opacity:0.15;
+  }
+  header h1{
+    margin:0 0 6px;
+    font-size: clamp(1.3rem, 4vw, 2rem);
+    position:relative;
+  }
+  header p{
+    margin:0;
+    opacity:0.9;
+    font-size: clamp(0.85rem, 2.5vw, 1rem);
+    position:relative;
+  }
+  .icon-row{
+    font-size: 1.6rem;
+    margin-top:10px;
+    position:relative;
+  }
+
+  nav.tabs{
+    display:flex;
+    max-width: 900px;
+    margin: -36px auto 0;
+    background: var(--card);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow:hidden;
+    position:relative;
+    z-index:2;
+    flex-wrap:wrap;
+  }
+  nav.tabs button{
+    flex:1 1 33%;
+    min-width: 110px;
+    padding: 14px 8px;
+    border:none;
+    background: transparent;
+    font-size: clamp(0.75rem, 2.3vw, 0.95rem);
+    font-weight:600;
+    color: var(--blue-deep);
+    cursor:pointer;
+    transition: all 0.25s;
+    border-bottom: 4px solid transparent;
+  }
+  nav.tabs button.active{
+    background: var(--butter);
+    border-bottom: 4px solid var(--blue);
+    color: var(--blue-deep);
+  }
+  nav.tabs button:hover{ background: var(--butter-soft); }
+
+  main{
+    max-width: 900px;
+    margin: 20px auto 60px;
+    padding: 0 14px;
+  }
+  .panel{ display:none; animation: fade .3s ease; }
+  .panel.active{ display:block; }
+  @keyframes fade{ from{opacity:0; transform: translateY(6px);} to{opacity:1; transform:translateY(0);} }
+
+  .section-title{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin: 22px 0 10px;
+    color: var(--blue-deep);
+    font-size: 1.15rem;
+    border-bottom: 3px solid var(--butter-deep);
+    padding-bottom:6px;
+  }
+  .section-title:first-child{ margin-top:6px; }
+
+  /* QUIZ */
+  .quiz-controls{
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+    justify-content:space-between;
+    align-items:center;
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    box-shadow: var(--shadow);
+    margin-bottom:16px;
+    position:sticky;
+    top:8px;
+    z-index:5;
+  }
+  .score-badge{
+    background: var(--blue);
+    color:#fff;
+    padding:6px 14px;
+    border-radius: 20px;
+    font-weight:700;
+    font-size:0.9rem;
+  }
+  select, button.btn{
+    padding:8px 12px;
+    border-radius:10px;
+    border:1px solid #ccc;
+    font-size:0.85rem;
+    background:#fff;
+    cursor:pointer;
+  }
+  button.btn{
+    background: var(--blue);
+    color:#fff;
+    border:none;
+    font-weight:600;
+  }
+  button.btn:hover{ background: var(--blue-deep); }
+  button.btn.secondary{
+    background: var(--butter-deep);
+    color: var(--blue-deep);
+  }
+  button.btn.secondary:hover{ background: var(--butter); }
+
+  .qcard{
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    margin-bottom: 14px;
+    box-shadow: var(--shadow);
+    border-left: 6px solid var(--butter-deep);
+  }
+  .qcard .tag{
+    display:inline-block;
+    font-size:0.7rem;
+    text-transform:uppercase;
+    letter-spacing:0.05em;
+    background: var(--blue-soft);
+    color: var(--blue-deep);
+    padding:3px 10px;
+    border-radius:20px;
+    margin-bottom:8px;
+    font-weight:700;
+  }
+  .qcard .qnum{ color: var(--blue); font-weight:800; }
+  .qcard h3{
+    margin: 4px 0 12px;
+    font-size:1rem;
+    line-height:1.4;
+  }
+  .options{ display:flex; flex-direction:column; gap:8px; }
+  .option{
+    text-align:left;
+    padding:10px 12px;
+    border-radius:10px;
+    border:1.5px solid #e2e2e2;
+    background:#fafafa;
+    cursor:pointer;
+    font-size:0.9rem;
+    transition: all 0.15s;
+  }
+  .option:hover{ border-color: var(--blue); background: var(--blue-soft); }
+  .option.correct{ background:#DDF5E4; border-color: var(--green); font-weight:700; }
+  .option.wrong{ background:#FBDFDF; border-color: var(--red); }
+  .option.disabled{ pointer-events:none; opacity:0.85; }
+  .explanation{
+    margin-top:10px;
+    padding:10px 12px;
+    background: var(--butter-soft);
+    border-radius:10px;
+    font-size:0.85rem;
+    display:none;
+    border-left:4px solid var(--butter-deep);
+  }
+  .explanation.show{ display:block; }
+
+  /* RESUMO / TOPICOS */
+  .card{
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    margin-bottom: 14px;
+    box-shadow: var(--shadow);
+    border-top: 5px solid var(--blue);
+  }
+  .card h2{
+    margin:0 0 10px;
+    color: var(--blue-deep);
+    font-size:1.1rem;
+    display:flex;
+    align-items:center;
+    gap:8px;
+  }
+  .card ul{ margin: 6px 0; padding-left: 20px; }
+  .card li{ margin-bottom:6px; line-height:1.5; font-size:0.92rem; }
+  .card p{ line-height:1.6; font-size:0.92rem; }
+  .card strong{ color: var(--blue-deep); }
+  .subtag{
+    display:inline-block;
+    background: var(--butter);
+    color: var(--blue-deep);
+    padding:2px 10px;
+    border-radius:20px;
+    font-size:0.72rem;
+    font-weight:700;
+    margin: 10px 0 6px;
+  }
+
+  .topic-grid{
+    display:grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px,1fr));
+    gap:10px;
+    margin-top:8px;
+  }
+  .topic-chip{
+    background: var(--blue-soft);
+    border-left: 4px solid var(--blue);
+    border-radius:10px;
+    padding:10px 12px;
+    font-size:0.88rem;
+  }
+  .topic-chip b{ color: var(--blue-deep); display:block; margin-bottom:2px; }
+
+  footer{
+    text-align:center;
+    padding: 20px;
+    color: var(--blue-deep);
+    font-size:0.8rem;
+    opacity:0.75;
+  }
+
+  @media (max-width:480px){
+    nav.tabs{ margin-top:-28px; }
+    nav.tabs button{ padding:12px 4px; }
+    .quiz-controls{ flex-direction:column; align-items:stretch; }
+    .quiz-controls > *{ width:100%; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="icon-row">💛💙 🩺</div>
+  <h1>Guia de Estudos — 8º Período de Enfermagem</h1>
+  <p>Choque · Saúde do Adulto e Idoso · Qualidade e Segurança do Paciente</p>
+</header>
+
+<nav class="tabs">
+  <button class="tab-btn active" data-tab="quiz">📝 Questões (50)</button>
+  <button class="tab-btn" data-tab="resumo">📖 Resumo</button>
+  <button class="tab-btn" data-tab="topicos">🗂️ Tópicos</button>
+</nav>
+
+<main>
+
+  <!-- QUIZ TAB -->
+  <section id="quiz" class="panel active">
+    <div class="quiz-controls">
+      <select id="filterSubject">
+        <option value="all">Todas as aulas</option>
+        <option value="Choque">Choque</option>
+        <option value="Adulto/Idoso">Saúde do Adulto e Idoso</option>
+        <option value="Qualidade">Qualidade e Segurança do Paciente</option>
+      </select>
+      <span class="score-badge" id="scoreBadge">Acertos: 0 / 0</span>
+      <button class="btn secondary" id="resetBtn">🔄 Refazer</button>
+    </div>
+    <div id="questionsList"></div>
+  </section>
+
+  <!-- RESUMO TAB -->
+  <section id="resumo" class="panel">
+    <div class="section-title">📖 Resumo dos Principais Pontos</div>
+
+    <div class="card">
+      <h2>🩸 Choque</h2>
+      <p><strong>Definição:</strong> hipoperfusão das células teciduais, com mudança do metabolismo aeróbico para anaeróbico e perda da produção de energia necessária para a vida (PHTLS, 2016). É uma síndrome clínica de perfusão inadequada, criando desequilíbrio entre oferta e necessidade de oxigênio. <strong>Choque não é sinônimo de hipotensão.</strong></p>
+      <p><strong>Fisiopatologia:</strong> transporte de oxigênio (DO2 = CaO2 x DC) e pressão arterial (PA = DC x RVS) são regulados por mecanismos compensatórios — aumento da FC e contratilidade, vasoconstrição, retenção de sódio e água. A PAM deve ficar acima de 65 mmHg para perfusão adequada. Quando os mecanismos falham, ocorre metabolismo anaeróbico, disfunção celular e morte.</p>
+      <p><strong>Classificações:</strong></p>
+      <ul>
+        <li><strong>Estado fisiológico:</strong> compensado (PA sistólica normal) x descompensado (hipotensão presente).</li>
+        <li><strong>Débito cardíaco:</strong> hipodinâmico/frio (DC baixo, RVS alta — hipovolêmico, cardiogênico, séptico frio) x hiperdinâmico/quente (DC alto, RVS baixa — anafilático, séptico quente).</li>
+        <li><strong>Etiologia:</strong> hipovolêmico, distributivo, obstrutivo e cardiogênico.</li>
+        <li><strong>Estágios:</strong> compensatório → progressivo → irreversível. Janela terapêutica ideal: até 6h do início.</li>
+      </ul>
+      <p><strong>Tipos principais:</strong> hipovolêmico (perda de 15-30% do volume intravascular, hemorrágico ou não), cardiogênico (falha da bomba, coronariano x não coronariano), obstrutivo (obstrução mecânica: tamponamento, pneumotórax hipertensivo, embolia pulmonar) e distributivo (séptico, anafilático, neurogênico — vasodilatação maciça).</p>
+      <p><strong>Tratamento geral:</strong> restaurar e manter a perfusão (ressuscitação volêmica, vasopressores, inotrópicos), suporte ventilatório e tratar a causa base. O diagnóstico é essencialmente clínico (alteração da consciência, taquicardia, pele fria e pegajosa, oligúria, hipotensão).</p>
+    </div>
+
+    <div class="card">
+      <h2>👵 Saúde do Adulto e Idoso</h2>
+      <p><strong>Conceitos:</strong> pessoa adulta = 18 a 60 anos (fim da adolescência aos 18, ECA/1990); pessoa idosa = 60 anos ou mais no Brasil (Estatuto do Idoso, 2003). A OMS considera idosas as pessoas com 60+ em países em desenvolvimento e 65+ em desenvolvidos, subdividindo em idoso jovem, ancião e velhice extrema.</p>
+      <p><strong>PAISA (Programa de Atenção Integral à Saúde do Adulto):</strong> implantado pelo Ministério da Saúde dentro da Política Nacional de Atenção Básica, com foco em agravos específicos — hipertensão arterial, diabetes mellitus, tuberculose, hanseníase e saúde do homem — pautado no perfil epidemiológico da população, com ações individuais e coletivas.</p>
+      <p><strong>Rede de Atenção às Pessoas com Doenças Crônicas (Portaria nº 483/2014):</strong> redefine princípios e diretrizes (acesso e acolhimento, humanização, respeito às diversidades, modelo centrado no usuário, articulação entre serviços, autonomia, equidade, formação profissional, entre outros). Componentes de estruturação: Atenção Básica, Atenção Especializada, Sistemas de Apoio, Sistemas Logísticos, Regulação e Governança.</p>
+      <p><strong>Vigilância em Saúde (Portaria nº 1.378/2013):</strong> processo contínuo e sistemático de coleta, consolidação, análise e disseminação de dados sobre eventos relacionados à saúde, devendo estar inserida na prática cotidiana da Atenção Básica. Tipos: doenças transmissíveis, doenças e agravos não transmissíveis, situação de saúde, ambiental, sanitária e saúde do trabalhador.</p>
+      <p><strong>Doenças crônicas (DC):</strong> segundo o Vigitel 2025, houve aumento expressivo de excesso de peso, obesidade, diabetes e hipertensão entre 2006 e 2024. As doenças do aparelho circulatório são a principal causa de morte no Brasil (~27,5%), seguidas por neoplasias (~12,7%).</p>
+      <p><strong>Epigenética:</strong> conceito antigo (Aristóteles, "epigênese"), retomado por Conrad Waddington nos anos 1940. Refere-se a como fatores ambientais (alimentação, atividade física, emoções) "ligam e desligam" genes sem alterar a sequência do DNA, por meio de acetilação (descompactação da cromatina, ativa a expressão) e metilação (compactação do DNA, silencia a expressão). O câncer colorretal (1983) foi a primeira doença humana associada a alterações epigenéticas.</p>
+    </div>
+
+    <div class="card">
+      <h2>🛡️ Qualidade em Saúde e Segurança do Paciente</h2>
+      <p><strong>Marco histórico:</strong> Hipócrates cunhou o princípio "primum non nocere" (primeiro não causar dano). Florence Nightingale, na Guerra da Criméia (1854), implementou o primeiro modelo de melhoria contínua da qualidade, reduzindo a mortalidade de 40% para 2%. Ernest Codman (1910) criou o Programa de Padronização Hospitalar. Juran (1951) propôs a tríade da qualidade: planejamento, controle e melhoria. Avedis Donabedian (a partir de 1980) definiu qualidade como conjunto de atributos ligados à excelência profissional, uso eficiente de recursos, mínimo risco e satisfação do paciente — e propôs o modelo de avaliação Estrutura, Processo e Resultado.</p>
+      <p><strong>Institute of Medicine (IOM):</strong> o relatório "To Err is Human" (2000) revelou entre 44.000 e 98.000 mortes anuais por erros nos EUA, tornando-os a 8ª (posteriormente 3ª) maior causa de óbitos. O relatório "Crossing the Quality Chasm" (2001) definiu seis dimensões da qualidade: seguro, eficaz, centrado no paciente, oportuno, eficiente e equitativo.</p>
+      <p><strong>OMS:</strong> em 2002 (55ª Assembleia) e 2004 (57ª Assembleia, criação da Aliança Mundial para Segurança do Paciente) reforçou a segurança do paciente como prioridade global, lançando desafios como "Cuidado limpo é cuidado seguro" (2005), "Cirurgias seguras salvam vidas" (2008) e "Medicação sem danos" (2017).</p>
+      <p><strong>Taxonomia em segurança do paciente:</strong> segurança do paciente é a redução, a um mínimo aceitável, do risco de dano desnecessário associado ao cuidado. Termos em desuso: iatrogenia e nosocomial. Erro de omissão (não realizar a ação certa) x erro de comissão (realizar a ação errada). Incidente: evento que poderia ter causado ou causou dano — pode ser sem dano, com dano (evento adverso), quase evento (near miss, não atingiu o paciente) ou circunstância notificável. Never Events são eventos que jamais deveriam ocorrer (ex.: cirurgia em local errado, lesão por pressão grau 3/4).</p>
+      <p><strong>Teoria da complexidade e queijo suíço:</strong> sistemas de saúde são sistemas complexos e imprevisíveis. James Reason propôs que o erro é fruto de falhas no sistema (defesas com "buracos" alinhados) e deve ser abordado de forma holística, não individual. A acreditação hospitalar (JCI, ONA, Magnet, Planetree, ISO) é apontada como estratégia fundamental para desencadear melhorias contínuas de qualidade.</p>
+    </div>
+  </section>
+
+  <!-- TOPICOS TAB -->
+  <section id="topicos" class="panel">
+    <div class="section-title">🗂️ Principais Tópicos</div>
+
+    <div class="card">
+      <h2>🩸 Choque</h2>
+      <div class="topic-grid">
+        <div class="topic-chip"><b>Conceito e fisiopatologia</b>Hipoperfusão tecidual, DO2, PA=DCxRVS, PAM ≥ 65 mmHg</div>
+        <div class="topic-chip"><b>Mecanismos compensatórios</b>Vasoconstrição, catecolaminas, cortisol, resposta inflamatória</div>
+        <div class="topic-chip"><b>Classificação fisiológica</b>Compensado x descompensado</div>
+        <div class="topic-chip"><b>Classificação por DC</b>Hipodinâmico/frio x hiperdinâmico/quente</div>
+        <div class="topic-chip"><b>Classificação etiológica</b>Hipovolêmico, cardiogênico, obstrutivo, distributivo</div>
+        <div class="topic-chip"><b>Estágios</b>Compensatório, progressivo, irreversível (janela de 6h)</div>
+        <div class="topic-chip"><b>Choque hipovolêmico</b>Perda de 15-30% da volemia, hemorrágico x não hemorrágico</div>
+        <div class="topic-chip"><b>Choque cardiogênico</b>Coronariano x não coronariano, IAM, arritmias</div>
+        <div class="topic-chip"><b>Choque obstrutivo</b>Tamponamento, pneumotórax hipertensivo, TEP maciço</div>
+        <div class="topic-chip"><b>Choque distributivo</b>Séptico, anafilático, neurogênico</div>
+        <div class="topic-chip"><b>SRIS e choque séptico</b>Critérios de SRIS, sepse grave, manejo</div>
+        <div class="topic-chip"><b>Choque anafilático</b>Epinefrina IM, remoção do antígeno</div>
+        <div class="topic-chip"><b>Choque neurogênico</b>Predomínio parassimpático, bradicardia, pele quente e seca</div>
+        <div class="topic-chip"><b>Diagnóstico e exames</b>Clínico + lactato, gasometria, hemograma</div>
+        <div class="topic-chip"><b>Tratamento e enfermagem</b>Reposição volêmica, vasopressores, monitorização</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>👵 Saúde do Adulto e Idoso</h2>
+      <div class="topic-grid">
+        <div class="topic-chip"><b>Conceitos de adulto e idoso</b>ECA (1990), Estatuto do Idoso (2003), critérios OMS</div>
+        <div class="topic-chip"><b>Ser adulto</b>Profissionalização, autonomia, pressões sociais</div>
+        <div class="topic-chip"><b>PAISA</b>Foco em HAS, DM, tuberculose, hanseníase, saúde do homem</div>
+        <div class="topic-chip"><b>Rede de Atenção às DC</b>Portaria nº 483/2014, princípios e diretrizes</div>
+        <div class="topic-chip"><b>Componentes da rede</b>Atenção básica, especializada, apoio, logística, regulação, governança</div>
+        <div class="topic-chip"><b>Vigilância em saúde</b>Portaria nº 1.378/2013, coleta-consolidação-análise-disseminação</div>
+        <div class="topic-chip"><b>Tipos de vigilância</b>Transmissíveis, não transmissíveis, ambiental, sanitária, trabalhador</div>
+        <div class="topic-chip"><b>Doenças crônicas no Brasil</b>Vigitel 2025, causas de morte, prevenção ao longo da vida</div>
+        <div class="topic-chip"><b>PNPS</b>Alimentação saudável, atividade física, tabagismo, violência</div>
+        <div class="topic-chip"><b>Vida saudável</b>Fatores comportamentais e sociais</div>
+        <div class="topic-chip"><b>Epigenética</b>Waddington, acetilação x metilação do DNA</div>
+        <div class="topic-chip"><b>Epigenética e doença</b>Câncer colorretal (1983), genes metilados</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>🛡️ Qualidade e Segurança do Paciente</h2>
+      <div class="topic-grid">
+        <div class="topic-chip"><b>Marcos históricos</b>Hipócrates, Florence Nightingale, Codman, Juran, Donabedian</div>
+        <div class="topic-chip"><b>Modelo de Donabedian</b>Estrutura, Processo, Resultado</div>
+        <div class="topic-chip"><b>IOM 2000</b>To Err is Human — mortes por erro</div>
+        <div class="topic-chip"><b>IOM 2001</b>Crossing the Quality Chasm — 6 dimensões</div>
+        <div class="topic-chip"><b>OMS e Aliança Mundial</b>2002, 2004, desafios globais 2005/2008/2017</div>
+        <div class="topic-chip"><b>Taxonomia</b>Segurança do paciente, iatrogenia, nosocomial (em desuso)</div>
+        <div class="topic-chip"><b>Erros</b>Omissão x comissão</div>
+        <div class="topic-chip"><b>Incidentes</b>Sem dano, com dano (evento adverso), near miss, circunstância notificável</div>
+        <div class="topic-chip"><b>Never Events</b>Lista ANVISA (26 eventos)</div>
+        <div class="topic-chip"><b>Classificação de dano</b>Nenhum, ligeiro, moderado, grave, morte</div>
+        <div class="topic-chip"><b>Teoria da complexidade</b>Sistemas complexos e imprevisíveis</div>
+        <div class="topic-chip"><b>Teoria do queijo suíço</b>James Reason, falhas sistêmicas</div>
+        <div class="topic-chip"><b>Acreditação hospitalar</b>JCI, ONA, Magnet, Planetree, ISO</div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>Feito com 💛💙 para você — Ferramenta de estudos de Enfermagem</footer>
+
+<script>
+const questions = [
+// ===================== CHOQUE (17) =====================
+{s:"Choque", q:"Segundo o PHTLS (2016), o choque é definido como:", o:["Queda súbita da pressão arterial sistêmica","Hipoperfusão das células teciduais, com mudança do metabolismo aeróbico para anaeróbico e perda da produção de energia necessária à vida","Aumento exagerado da frequência cardíaca em resposta ao estresse","Diminuição isolada da frequência respiratória"], c:1, e:"O choque é uma síndrome de hipoperfusão tecidual que leva à troca do metabolismo aeróbico pelo anaeróbico, comprometendo a produção de energia celular."},
+{s:"Choque", q:"É correto afirmar sobre choque e hipotensão que:", o:["São sinônimos e sempre ocorrem juntos","Choque não é sinônimo de hipotensão — pode haver choque com PA normal (estágio compensado)","Hipotensão sempre indica choque irreversível","A hipotensão é a primeira alteração fisiológica do choque"], c:1, e:"Choque ≠ Hipotensão. No estágio compensado, a PA sistólica permanece normal apesar da hipoperfusão."},
+{s:"Choque", q:"O transporte de oxigênio (DO2) é calculado por:", o:["DO2 = FC x Volume sistólico","DO2 = CaO2 x DC","DO2 = PAM x RVS","DO2 = Hb x FR"], c:1, e:"DO2 (transporte de oxigênio) = Conteúdo arterial de oxigênio (CaO2) multiplicado pelo Débito Cardíaco (DC)."},
+{s:"Choque", q:"A pressão arterial média (PAM) deve exceder qual valor mínimo para garantir oferta adequada de oxigênio e nutrientes às células?", o:["45 mmHg","55 mmHg","65 mmHg","90 mmHg"], c:2, e:"A PAM deve exceder 65 mmHg para que as células recebam oxigênio e nutrientes suficientes para manter a vida (Dellinger et al., 2013)."},
+{s:"Choque", q:"No estágio COMPENSADO do choque, espera-se encontrar:", o:["Pressão arterial sistólica baixa e acidose metabólica grave","Pressão arterial sistólica normal, com alterações do nível de consciência e taquicardia","Ausência total de sinais clínicos","Falência de múltiplos órgãos já instalada"], c:1, e:"No choque compensado, a PA sistólica permanece normal, mas já há sinais de hipoperfusão como taquicardia e alteração da consciência, com mecanismos compensatórios ativados."},
+{s:"Choque", q:"O choque classificado como 'hipodinâmico ou frio' apresenta:", o:["Débito cardíaco alto e RVS baixa","Débito cardíaco baixo, RVS alta e pele fria e pálida","Pele quente e avermelhada com perfusão periférica rápida","Vasodilatação maciça generalizada"], c:1, e:"O choque frio/hipodinâmico (hipovolêmico, cardiogênico, séptico frio) apresenta DC baixo, RVS alta, pele fria, pálida e pulso fino."},
+{s:"Choque", q:"São exemplos de choque hiperdinâmico ('quente'):", o:["Hipovolêmico e cardiogênico","Anafilático e séptico (fase inicial/quente)","Obstrutivo e cardiogênico","Neurogênico apenas em fase tardia"], c:1, e:"O choque quente/hiperdinâmico caracteriza-se por DC alto e RVS baixa, como no anafilático e na fase inicial do séptico."},
+{s:"Choque", q:"Quanto à etiologia, o choque é classificado em quatro grandes categorias:", o:["Compensado, descompensado, irreversível e terminal","Hipovolêmico, distributivo, obstrutivo e cardiogênico","Frio, quente, misto e neutro","Agudo, subagudo, crônico e latente"], c:1, e:"As quatro categorias etiológicas clássicas são: hipovolêmico, distributivo, obstrutivo e cardiogênico."},
+{s:"Choque", q:"Os estágios evolutivos do choque, na ordem correta, são:", o:["Irreversível → progressivo → compensatório","Progressivo → compensatório → irreversível","Compensatório → progressivo → irreversível","Compensatório → irreversível → progressivo"], c:2, e:"A evolução ocorre do estágio compensatório para o progressivo e, se não tratado a tempo (idealmente em até 6h), para o irreversível."},
+{s:"Choque", q:"O choque hipovolêmico é caracterizado pela redução do volume intravascular em qual faixa percentual, correspondendo a perda de 750 a 1.500 mL em uma pessoa de 70 kg?", o:["5 a 10%","15 a 30%","40 a 50%","acima de 60%"], c:1, e:"Ocorre quando há redução de 15 a 30% do volume intravascular, o que equivale a 750–1.500 mL de perda em um adulto de 70 kg."},
+{s:"Choque", q:"São causas típicas do choque OBSTRUTIVO:", o:["Sepse, anafilaxia e lesão medular","Tamponamento cardíaco, pneumotórax hipertensivo e embolia pulmonar maciça","Infarto agudo do miocárdio extenso","Desidratação grave e hemorragia externa"], c:1, e:"No choque obstrutivo há volume e função miocárdica normais, mas obstrução mecânica ao fluxo sanguíneo — tamponamento, pneumotórax hipertensivo e TEP maciço."},
+{s:"Choque", q:"O choque cardiogênico de origem CORONARIANA está mais associado a:", o:["Infarto agudo do miocárdio com lesão significativa do miocárdio ventricular esquerdo","Anafilaxia por picada de inseto","Lesão raquimedular alta","Perda maciça de sangue por trauma"], c:0, e:"O choque cardiogênico coronariano decorre de IM agudo com dano relevante ao miocárdio ventricular esquerdo, comprometendo a bomba cardíaca."},
+{s:"Choque", q:"São exemplos de choque DISTRIBUTIVO:", o:["Hipovolêmico e obstrutivo","Séptico, anafilático e neurogênico","Cardiogênico coronariano e não coronariano","Apenas o choque hemorrágico"], c:1, e:"O choque distributivo inclui séptico, anafilático e neurogênico, caracterizados por vasodilatação maciça e redução severa da RVS."},
+{s:"Choque", q:"Fazem parte dos critérios da Síndrome da Resposta Inflamatória Sistêmica (SRIS):", o:["FC < 60 bpm e temperatura entre 36-37°C","Temperatura > 38°C ou < 36°C, FC > 90 bpm, FR > 20 irpm e leucócitos > 12.000 ou < 4.000/mm³","Apenas hipotensão isolada","Apenas alteração do nível de consciência"], c:1, e:"Os critérios de SRIS incluem alteração de temperatura, taquicardia, taquipneia (ou PaCO2 <32) e leucocitose ou leucopenia."},
+{s:"Choque", q:"No manejo do choque anafilático, a primeira linha de tratamento farmacológico é:", o:["Difenidramina oral isolada","Epinefrina por via intramuscular","Corticoide via oral apenas","Antibiótico de amplo espectro"], c:1, e:"A epinefrina intramuscular é o medicamento de primeira linha no manejo do choque anafilático, associada à remoção do antígeno e suporte às funções vitais."},
+{s:"Choque", q:"No choque neurogênico, a perda do equilíbrio autonômico leva a:", o:["Taquicardia intensa e pele fria e pegajosa","Predomínio parassimpático, causando bradicardia e pele quente e seca","Hipertensão severa persistente","Aumento importante da resistência vascular sistêmica"], c:1, e:"No choque neurogênico há predomínio da estimulação parassimpática, resultando em bradicardia, vasodilatação, hipotensão e pele quente e seca."},
+{s:"Choque", q:"O diagnóstico do choque é, fundamentalmente:", o:["Exclusivamente laboratorial","Exclusivamente por imagem","Clínico, baseado em sinais de perfusão inadequada (alteração da consciência, taquicardia, pele fria, oligúria, hipotensão)","Baseado apenas no nível de lactato"], c:2, e:"O diagnóstico do choque é clínico, complementado por exames laboratoriais e de imagem, mas fundamentado nos sinais de hipoperfusão."},
+
+// ===================== ADULTO/IDOSO (16) =====================
+{s:"Adulto/Idoso", q:"Segundo o Estatuto da Criança e do Adolescente (1990) e o Estatuto do Idoso (2003), consideram-se, respectivamente:", o:["Adulto: 18 a 60 anos / Idoso: 60 anos ou mais","Adulto: 12 a 18 anos / Idoso: 50 anos ou mais","Adulto: 21 a 65 anos / Idoso: 70 anos ou mais","Adulto: 18 a 65 anos / Idoso: 65 anos ou mais"], c:0, e:"Considera-se adulta a pessoa na faixa dos 18 aos 60 anos (fim da adolescência aos 18) e idosa a pessoa com 60 anos ou mais (Estatuto do Idoso, 2003)."},
+{s:"Adulto/Idoso", q:"De acordo com a OMS, a pessoa idosa é assim considerada a partir de:", o:["55 anos em qualquer país","60 anos em países em desenvolvimento e 65 anos em países desenvolvidos","70 anos em qualquer país","50 anos em países desenvolvidos"], c:1, e:"A OMS considera idosas as pessoas com 60 anos ou mais em países em desenvolvimento, e 65 anos ou mais em países desenvolvidos."},
+{s:"Adulto/Idoso", q:"O PAISA (Programa de Atenção Integral à Saúde do Adulto) tem como foco principal a atuação sobre quais agravos específicos?", o:["Apenas doenças cardíacas raras","Hipertensão arterial, diabetes mellitus, tuberculose, hanseníase e saúde do homem","Somente doenças oncológicas","Exclusivamente saúde mental"], c:1, e:"O foco principal do PAISA são os agravos específicos: hipertensão arterial, diabetes mellitus, tuberculose, hanseníase e saúde do homem."},
+{s:"Adulto/Idoso", q:"A Rede de Atenção às Pessoas com Doenças Crônicas foi redefinida pela:", o:["Portaria nº 1.378 de 2013","Portaria nº 483 de 1º de abril de 2014","Lei nº 8.080 de 1990","Resolução CFM nº 2.217"], c:1, e:"A Portaria nº 483/2014 redefine a Rede de Atenção à Saúde das Pessoas com Doenças Crônicas no SUS, estabelecendo princípios e diretrizes."},
+{s:"Adulto/Idoso", q:"São componentes de estruturação da Rede de Atenção às Doenças Crônicas, EXCETO:", o:["Atenção Básica","Sistemas Logísticos","Regulação e Governança","Vigilância Sanitária Municipal exclusiva"], c:3, e:"Os componentes são: Atenção Básica, Atenção Especializada, Sistemas de Apoio, Sistemas Logísticos, Regulação e Governança — não há um componente isolado de 'vigilância sanitária municipal exclusiva'."},
+{s:"Adulto/Idoso", q:"A Portaria nº 1.378, de 2013, define Vigilância em Saúde como um processo contínuo e sistemático que envolve quais etapas?", o:["Coleta, consolidação, análise e disseminação de dados","Apenas notificação compulsória","Somente fiscalização sanitária","Cadastro único de usuários do SUS"], c:0, e:"A Vigilância em Saúde é definida como processo contínuo de coleta, consolidação, análise e disseminação de dados sobre eventos relacionados à saúde."},
+{s:"Adulto/Idoso", q:"São tipos de vigilância em saúde apresentados na aula, EXCETO:", o:["Vigilância das doenças transmissíveis","Vigilância ambiental em saúde","Vigilância sanitária","Vigilância exclusivamente hospitalar"], c:3, e:"Os tipos apresentados foram: doenças transmissíveis, doenças e agravos não transmissíveis, situação de saúde, ambiental, sanitária e do trabalhador — não existe 'vigilância exclusivamente hospitalar' como categoria."},
+{s:"Adulto/Idoso", q:"Segundo dados do Vigitel 2025 apresentados na aula, entre 2006 e 2024 houve:", o:["Redução da prevalência de obesidade e diabetes","Aumento expressivo do excesso de peso, obesidade, diabetes e hipertensão arterial","Estabilidade em todos os indicadores","Redução apenas da hipertensão arterial"], c:1, e:"Os dados do Vigitel 2025 mostram crescimento expressivo de excesso de peso (42,6%→62,6%), obesidade, diabetes e hipertensão entre 2006 e 2024."},
+{s:"Adulto/Idoso", q:"No Brasil, o maior grupo de causas de óbito é representado por:", o:["Causas externas","Neoplasias","Doenças do aparelho circulatório (cerca de 27,5%)","Doenças do aparelho respiratório"], c:2, e:"As doenças do aparelho circulatório (infartos e AVC) representam cerca de 27,5% dos óbitos gerais no Brasil, sendo o maior grupo."},
+{s:"Adulto/Idoso", q:"A Política Nacional de Promoção da Saúde (PNPS) inclui ações específicas como:", o:["Apenas construção de hospitais","Alimentação saudável, prática de atividade física, prevenção do tabagismo e redução da violência","Exclusivamente campanhas de vacinação","Apenas fiscalização de medicamentos"], c:1, e:"A PNPS traz ações específicas como alimentação saudável, atividade física, controle do tabagismo, redução do uso de álcool/drogas e prevenção da violência."},
+{s:"Adulto/Idoso", q:"O conceito de epigenética foi cientificamente retomado, na década de 1940, pelo biólogo:", o:["Charles Darwin","Conrad Waddington","Gregor Mendel","James Watson"], c:1, e:"Conrad Waddington, no início dos anos 1940, cunhou o termo 'epigenética' para descrever como os genes interagem com o meio ambiente."},
+{s:"Adulto/Idoso", q:"A acetilação do DNA tem como efeito:", o:["Compactar a cromatina e silenciar a expressão gênica","Descompactar a cromatina, tornando o gene mais acessível e permitindo sua expressão","Destruir permanentemente a sequência de DNA","Não ter nenhum efeito sobre a expressão gênica"], c:1, e:"A acetilação (adição de radical acetil) descompacta a cromatina, tornando-a mais acessível e permitindo a expressão do gene naquela região."},
+{s:"Adulto/Idoso", q:"A metilação do DNA, ao contrário da acetilação, provoca:", o:["Aumento da expressão gênica","Compactação do segmento de DNA, diminuindo a expressão dos genes naquela região","Nenhuma alteração estrutural","Substituição da sequência genética"], c:1, e:"A metilação adiciona grupamentos metil que compactam o DNA, dificultando sua leitura e reduzindo a expressão gênica naquele trecho."},
+{s:"Adulto/Idoso", q:"A primeira doença humana relacionada ao processo epigenético, identificada em 1983, foi:", o:["Diabetes mellitus","Câncer (colorretal)","Hipertensão arterial","Tuberculose"], c:1, e:"Em 1983, o câncer colorretal foi a primeira doença humana associada ao processo epigenético, relacionando-se a alterações na metilação do DNA."},
+{s:"Adulto/Idoso", q:"Um estilo de vida saudável, segundo a aula, inclui fatores como:", o:["Sedentarismo e uso irrestrito de substâncias nocivas","Exercícios regulares, boa nutrição, controle do peso e espiritualidade","Isolamento social completo","Ausência de qualquer recreação"], c:1, e:"A vida saudável envolve saúde preventiva, boa nutrição, controle do peso, recreação, exercícios regulares, evitar substâncias nocivas e espiritualidade."},
+{s:"Adulto/Idoso", q:"Em relação à vulnerabilidade a enfermidades graves e crônicas, a aula aponta que homens, comparados às mulheres:", o:["Buscam mais a Atenção Primária e adoecem menos","Não buscam a Atenção Primária, procuram assistência hospitalar de maior complexidade e morrem mais precocemente","Têm exatamente o mesmo padrão de busca por saúde","Utilizam menos recursos do SUS em geral"], c:1, e:"Homens tendem a não buscar a Atenção Primária, procurando assistência de maior complexidade quando o agravo já está instalado, morrendo mais precocemente."},
+
+// ===================== QUALIDADE E SEGURANÇA (17) =====================
+{s:"Qualidade", q:"A expressão 'primum non nocere' ('primeiro não causar dano'), atribuída a Hipócrates, representa:", o:["Um conceito moderno criado pela OMS em 2000","Um dos primeiros princípios éticos relacionados à segurança do paciente na história","Uma lei brasileira de 2013","Um indicador estatístico de mortalidade hospitalar"], c:1, e:"'Primum non nocere' é atribuído a Hipócrates (460-377 a.C.) e é considerado um dos marcos mais antigos do pensamento sobre segurança do paciente."},
+{s:"Qualidade", q:"Florence Nightingale, durante a Guerra da Criméia (1854), é reconhecida por:", o:["Criar o primeiro hospital do mundo","Implementar o primeiro modelo de melhoria contínua da qualidade, reduzindo a mortalidade de 40% para 2%","Desenvolver a teoria do queijo suíço","Fundar a Organização Mundial da Saúde"], c:1, e:"No hospital de Scutari, Florence implementou altos padrões sanitários e de enfermagem, reduzindo drasticamente a taxa de mortalidade dos feridos."},
+{s:"Qualidade", q:"Ernest Codman (1910) é lembrado na história da qualidade em saúde por:", o:["Criar a tríade da qualidade","Criar o Programa de Padronização Hospitalar (PPH)","Publicar o relatório 'To Err is Human'","Fundar a Joint Commission International"], c:1, e:"Codman criou o Programa de Padronização Hospitalar, definindo padrões para garantir qualidade na assistência aos pacientes."},
+{s:"Qualidade", q:"A 'tríade de Juran', proposta por J. M. Juran (1951), é composta por:", o:["Estrutura, processo e resultado","Planejamento, controle e melhoria da qualidade","Segurança, eficácia e eficiência","Acesso, acolhimento e humanização"], c:1, e:"Juran defendeu que a administração da qualidade compreende três processos: planejamento, controle e melhoria da qualidade."},
+{s:"Qualidade", q:"O modelo de avaliação da qualidade proposto por Avedis Donabedian (1980) é estruturado em três componentes:", o:["Segurança, eficácia e centralidade no paciente","Estrutura, Processo e Resultado","Planejamento, execução e controle","Diagnóstico, tratamento e prognóstico"], c:1, e:"Donabedian propôs avaliar a qualidade por meio de Estrutura (recursos), Processo (interação prestador-paciente) e Resultado (indicadores)."},
+{s:"Qualidade", q:"O relatório 'To Err is Human', publicado pelo Institute of Medicine em 2000, revelou que, nos EUA, os erros em saúde causavam anualmente:", o:["Menos de 1.000 mortes","Entre 44.000 e 98.000 mortes, tornando-se a 8ª (posteriormente 3ª) maior causa de óbitos","Cerca de 500 mil mortes, superando o câncer","Nenhuma morte significativa, apenas custos financeiros"], c:1, e:"O relatório estimou entre 44.000 e 98.000 mortes anuais por erros, o que colocava os erros médicos entre as principais causas de óbito nos EUA."},
+{s:"Qualidade", q:"O relatório 'Crossing the Quality Chasm' (IOM, 2001) estabeleceu que o cuidado em saúde deve ser:", o:["Apenas rápido e barato","Seguro, eficaz, centrado no paciente, oportuno, eficiente e equitativo","Exclusivamente tecnológico","Baseado apenas em protocolos rígidos, sem flexibilidade"], c:1, e:"O relatório de 2001 estabeleceu seis dimensões essenciais da qualidade em saúde: seguro, eficaz, centrado no paciente, oportuno, eficiente e equitativo."},
+{s:"Qualidade", q:"A Aliança Mundial para a Segurança do Paciente foi criada pela OMS em:", o:["2000","2002","2004, na 57ª Assembleia Mundial de Saúde","2017"], c:2, e:"A Aliança Mundial para a Segurança do Paciente foi criada na 57ª Assembleia Mundial de Saúde, em 2004."},
+{s:"Qualidade", q:"Os Desafios Globais para a Segurança do Paciente, lançados pela OMS, incluem, na ordem cronológica correta:", o:["Medicação sem danos (2005), Cuidado limpo (2008), Cirurgias seguras (2017)","Cuidado limpo é cuidado seguro (2005), Cirurgias seguras salvam vidas (2008), Medicação sem danos (2017)","Cirurgias seguras (2005), Medicação sem danos (2008), Cuidado limpo (2017)","Todos lançados no mesmo ano, 2010"], c:1, e:"A ordem correta é: Cuidado limpo é cuidado seguro (2005), Cirurgias seguras salvam vidas (2008) e Medicação sem danos (2017)."},
+{s:"Qualidade", q:"Segundo a Classificação Internacional para Segurança do Paciente (2009), são termos considerados EM DESUSO:", o:["Incidente e evento adverso","Iatrogenia e nosocomial","Near miss e never event","Estrutura e processo"], c:1, e:"Os termos 'iatrogenia' e 'nosocomial' são considerados em desuso na taxonomia atual de segurança do paciente."},
+{s:"Qualidade", q:"O erro de OMISSÃO é definido como:", o:["A prática de uma ação errada","Não conseguir praticar a ação certa","Um evento que nunca atinge o paciente","Um dano permanente e irreversível"], c:1, e:"Erro de omissão é a falha em realizar a ação correta que deveria ter sido feita (ex.: não realizar a mudança de decúbito)."},
+{s:"Qualidade", q:"Um 'Quase Evento' (Near Miss) é definido como:", o:["Um incidente que atingiu o paciente e causou dano grave","Um incidente que NÃO atingiu o paciente","Um evento adverso com óbito","Uma reação adversa esperada a um medicamento"], c:1, e:"Near miss é o incidente que não chegou a atingir o paciente, sendo identificado e interrompido antes da exposição ao risco."},
+{s:"Qualidade", q:"Um evento adverso é classificado como:", o:["Incidente sem dano","Incidente que resulta em dano ao paciente","Circunstância notificável sem ocorrência","Erro que nunca se concretiza"], c:1, e:"Evento adverso é o incidente que efetivamente resulta em dano ao paciente, diferentemente do incidente sem dano ou do near miss."},
+{s:"Qualidade", q:"Os 'Never Events' são definidos como:", o:["Eventos comuns e esperados na rotina hospitalar","Eventos adversos que jamais deveriam ocorrer por gerarem dano grave ou óbito","Incidentes sem qualquer relevância clínica","Eventos exclusivos de unidades ambulatoriais"], c:1, e:"Never Events são eventos adversos graves e evitáveis que nunca deveriam acontecer, como cirurgia em local errado ou lesão por pressão grau 3/4."},
+{s:"Qualidade", q:"Na classificação de gravidade do DANO ao paciente, a categoria 'Moderado' se caracteriza por:", o:["Ausência total de sintomas","Necessidade de intervenção adicional (ex.: procedimento suplementar) ou aumento da estadia hospitalar","Requerer intervenção para salvar a vida","Resultar sempre em óbito"], c:1, e:"O dano moderado é sintomático, requerendo intervenção adicional, aumento da estadia ou podendo causar dano permanente/perda de função, mas sem risco imediato de morte."},
+{s:"Qualidade", q:"A Teoria do Queijo Suíço, de James T. Reason, propõe que:", o:["O erro é sempre culpa exclusiva do profissional individual","O erro é fruto de falhas no sistema e deve ser abordado de forma holística","Erros não podem ser prevenidos em hipótese alguma","Apenas hospitais privados sofrem com falhas sistêmicas"], c:1, e:"Reason defende que os erros resultam do alinhamento de falhas (buracos) em várias camadas de defesa do sistema, exigindo abordagem sistêmica, não individual."},
+{s:"Qualidade", q:"São exemplos de organizações/modelos de acreditação hospitalar citados na aula:", o:["ANVISA e NOTIVISA apenas","Joint Commission International (JCI), Magnet, ONA e Planetree","Apenas o Ministério da Saúde","IBGE e DATASUS"], c:1, e:"Foram citados como modelos/organizações de acreditação: Joint Commission International, Magnet, Organização Nacional de Acreditação (ONA) e Planetree, entre outros."},
+];
+
+let userAnswers = new Array(questions.length).fill(null);
+
+function renderQuestions(filter){
+  const list = document.getElementById('questionsList');
+  list.innerHTML = '';
+  let visibleIdx = 0;
+  questions.forEach((item, idx) => {
+    if(filter !== 'all' && item.s !== filter) return;
+    visibleIdx++;
+    const card = document.createElement('div');
+    card.className = 'qcard';
+    card.innerHTML = `
+      <span class="tag">${item.s === 'Adulto/Idoso' ? 'Saúde do Adulto e Idoso' : item.s === 'Qualidade' ? 'Qualidade e Segurança' : item.s}</span>
+      <h3><span class="qnum">${visibleIdx}.</span> ${item.q}</h3>
+      <div class="options" id="opts-${idx}"></div>
+      <div class="explanation" id="expl-${idx}">💡 <strong>Explicação:</strong> ${item.e}</div>
+    `;
+    list.appendChild(card);
+    const optsDiv = card.querySelector(`#opts-${idx}`);
+    item.o.forEach((optText, oIdx) => {
+      const btn = document.createElement('button');
+      btn.className = 'option';
+      btn.textContent = optText;
+      btn.onclick = () => selectAnswer(idx, oIdx);
+      optsDiv.appendChild(btn);
+    });
+    if(userAnswers[idx] !== null){
+      applyAnswerState(idx);
+    }
+  });
+  updateScore();
+}
+
+function selectAnswer(idx, oIdx){
+  if(userAnswers[idx] !== null) return;
+  userAnswers[idx] = oIdx;
+  applyAnswerState(idx);
+  updateScore();
+}
+
+function applyAnswerState(idx){
+  const item = questions[idx];
+  const optsDiv = document.getElementById(`opts-${idx}`);
+  if(!optsDiv) return;
+  const buttons = optsDiv.querySelectorAll('.option');
+  buttons.forEach((b, i) => {
+    b.classList.add('disabled');
+    if(i === item.c) b.classList.add('correct');
+    else if(i === userAnswers[idx]) b.classList.add('wrong');
+  });
+  const expl = document.getElementById(`expl-${idx}`);
+  if(expl) expl.classList.add('show');
+}
+
+function updateScore(){
+  const total = userAnswers.filter(a => a !== null).length;
+  const correct = userAnswers.filter((a,i) => a === questions[i].c).length;
+  document.getElementById('scoreBadge').textContent = `Acertos: ${correct} / ${total}`;
+}
+
+document.getElementById('filterSubject').addEventListener('change', (e) => {
+  renderQuestions(e.target.value);
+});
+
+document.getElementById('resetBtn').addEventListener('click', () => {
+  userAnswers = new Array(questions.length).fill(null);
+  renderQuestions(document.getElementById('filterSubject').value);
+});
+
+// TABS
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById(btn.dataset.tab).classList.add('active');
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+});
+
+renderQuestions('all');
+</script>
+
+</body>
+</html>
